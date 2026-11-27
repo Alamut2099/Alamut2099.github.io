@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fergana Oshxonasi | O'zbek taomlari</title>
+  <style>
+    :root { --bg:#1a1410; --card:#2a211a; --text:#f5ebe0; --muted:#c4b5a5; --accent:#e9a23b; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:Georgia,'Times New Roman',serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    nav { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:16px 8%; background:rgba(26,20,16,.92); backdrop-filter:blur(8px); }
+    nav .logo { font-size:1.3rem; color:var(--accent); font-weight:700; }
+    nav ul { display:flex; gap:22px; list-style:none; font-family:system-ui,sans-serif; font-size:.95rem; }
+    nav ul a:hover { color:var(--accent); }
+    section { padding:80px 8%; }
+    h2 { font-size:2rem; margin-bottom:12px; color:var(--accent); }
+    .sub { color:var(--muted); margin-bottom:36px; font-family:system-ui,sans-serif; }
+    .hero { min-height:92vh; display:flex; flex-direction:column; justify-content:center; text-align:center; align-items:center;
+      background:linear-gradient(rgba(26,20,16,.75),rgba(26,20,16,.9)), radial-gradient(circle at 30% 20%, #5a3a1a, #1a1410 70%); }
+    .hero h1 { font-size:clamp(2.4rem,7vw,4.5rem); line-height:1.1; }
+    .hero h1 span { color:var(--accent); }
+    .hero p { max-width:560px; margin:20px 0 32px; color:var(--muted); font-size:1.15rem; }
+    .btn { display:inline-block; background:var(--accent); color:#1a1410; padding:14px 34px; border-radius:50px; font-family:system-ui,sans-serif; font-weight:700; border:none; cursor:pointer; font-size:1rem; transition:transform .2s; }
+    .btn:hover { transform:translateY(-3px); }
+    .menu-tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px; font-family:system-ui,sans-serif; }
+    .tab { background:var(--card); color:var(--text); border:1px solid #4a3a2c; padding:8px 20px; border-radius:50px; cursor:pointer; font-size:.95rem; }
+    .tab.active { background:var(--accent); color:#1a1410; border-color:var(--accent); }
+    .menu { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+    .item { background:var(--card); padding:22px; border-radius:14px; display:flex; justify-content:space-between; gap:16px; transition:transform .25s; }
+    .item:hover { transform:translateY(-5px); }
+    .item h3 { font-size:1.15rem; margin-bottom:4px; }
+    .item p { color:var(--muted); font-size:.9rem; font-family:system-ui,sans-serif; }
+    .price { color:var(--accent); font-weight:700; white-space:nowrap; font-family:system-ui,sans-serif; }
+    .info { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; font-family:system-ui,sans-serif; }
+    .info div { background:var(--card); padding:24px; border-radius:14px; }
+    .info h3 { color:var(--accent); margin-bottom:8px; }
+    form { display:grid; gap:14px; max-width:520px; font-family:system-ui,sans-serif; }
+    input, select { padding:13px; border-radius:10px; border:1px solid #4a3a2c; background:var(--card); color:var(--text); font:inherit; width:100%; }
+    #msg { color:var(--accent); font-family:system-ui,sans-serif; margin-top:6px; }
+    footer { text-align:center; padding:30px; color:var(--muted); font-family:system-ui,sans-serif; font-size:.9rem; }
+    .reveal { opacity:0; transform:translateY(30px); transition:all .7s; }
+    .reveal.show { opacity:1; transform:none; }
+    @media (max-width:600px){ nav ul{gap:12px;font-size:.8rem;} }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">🍽 Fergana</div>
+    <ul>
+      <li><a href="#menu">Menyu</a></li>
+      <li><a href="#info">Manzil</a></li>
+      <li><a href="#book">Band qilish</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>Haqiqiy <span>o'zbek</span> ta'mi<br>yuragingiz yaqinida</h1>
+    <p>Qo'lda tayyorlangan osh, somsa va shashlik. Har kuni yangi, har kuni issiq.</p>
+    <a href="#book" class="btn">Stol band qilish</a>
+  </section>
+
+  <section id="menu" class="reveal">
+    <h2>Menyu</h2>
+    <p class="sub">Eng sevimli taomlarimiz</p>
+    <div class="menu-tabs">
+      <button class="tab active" data-cat="all">Hammasi</button>
+      <button class="tab" data-cat="main">Asosiy</button>
+      <button class="tab" data-cat="grill">Kabob</button>
+      <button class="tab" data-cat="drink">Ichimliklar</button>
+    </div>
+    <div class="menu" id="menuList"></div>
+  </section>
+
+  <section id="info" class="reveal">
+    <h2>Biz haqimizda</h2>
+    <p class="sub">Kelishdan oldin bilib oling</p>
+    <div class="info">
+      <div><h3>📍 Manzil</h3><p>Seoul, Gangnam-gu, Namuna ko'chasi 123</p></div>
+      <div><h3>🕒 Ish vaqti</h3><p>Har kuni 11:00 - 23:00</p></div>
+      <div><h3>📞 Telefon</h3><p>010-0000-0000</p></div>
+    </div>
+  </section>
+
+  <section id="book" class="reveal">
+    <h2>Stol band qilish</h2>
+    <p class="sub">Formani to'ldiring, biz siz bilan bog'lanamiz</p>
+    <form id="bookForm">
+      <input type="text" placeholder="Ismingiz" required>
+      <input type="tel" placeholder="Telefon raqamingiz" required>
+      <input type="date" required>
+      <select required>
+        <option value="">Necha kishi?</option>
+        <option>1-2 kishi</option><option>3-4 kishi</option>
+        <option>5-8 kishi</option><option>9+ kishi</option>
+      </select>
+      <button class="btn" type="submit">Band qilish</button>
+      <p id="msg"></p>
+    </form>
+  </section>
+
+  <footer>© <span id="year"></span> Fergana Oshxonasi (namuna loyiha)</footer>
+
+  <script>
+    const items = [
+      { name:"Toshkent oshi", desc:"Guruch, mol go'shti, sabzi, no'xat", price:"₩14,000", cat:"main" },
+       { name:"Fargona choyxona palov", desc:" Cho'ng'ara,Guruch, qo'y go'shti, sabzi, ", price:"₩90,000", cat:"main" },
+      { name:"Lag'mon", desc:"Qo'lda cho'zilgan lag'mon, sabzavotli sho'rva", price:"₩12,000", cat:"main" },
+      { name:"Manti", desc:"Bug'da pishgan, go'shtli, 6 dona", price:"₩11,000", cat:"main" },
+      { name:"Somsa", desc:"Tandirda pishgan, 2 dona", price:"₩7,000", cat:"main" },
+      { name:"Mol go'shti shashlik", desc:"Ko'mirda pishirilgan, 3 six", price:"₩16,000", cat:"grill" },
+      { name:"Tovuq kabob", desc:"Marinadlangan, piyoz bilan", price:"₩13,000", cat:"grill" },
+      { name:"Ko'k choy", desc:"Choynak, 2 kishilik", price:"₩4,000", cat:"drink" },
+      { name:"Mors", desc:"Uy sharoitida tayyorlangan", price:"₩4,500", cat:"drink" }
+    ];
+
+    const list = document.getElementById('menuList');
+    function render(cat) {
+      list.innerHTML = items
+        .filter(i => cat === 'all' || i.cat === cat)
+        .map(i => `<div class="item"><div><h3>${i.name}</h3><p>${i.desc}</p></div><span class="price">${i.price}</span></div>`)
+        .join('');
+    }
+    render('all');
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelector('.tab.active').classList.remove('active');
+        btn.classList.add('active');
+        render(btn.dataset.cat);
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.getElementById('bookForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('msg').textContent = "Rahmat! So'rovingiz qabul qilindi, tez orada bog'lanamiz.";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
